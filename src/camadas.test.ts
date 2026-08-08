@@ -54,6 +54,45 @@ describe("montarCamadas", () => {
     });
   });
 
+  it("propaga a procedencia (decisao 11) quando a animacao entrou gerada", () => {
+    const gerada = peca({
+      id: "hat/tiara",
+      slot: "hat",
+      camadas: [
+        {
+          ordem: 1,
+          zPos: 10,
+          corpos: {
+            male: {
+              arq: "atlas/hat/L1/male.png",
+              animacoes: [
+                {
+                  nome: "idle",
+                  frames: 2,
+                  x: 0,
+                  gerado: { origem: "roteador-transladado", decidido_por: "medicao" },
+                },
+              ],
+              cores: { base: 0 },
+            },
+          },
+        },
+      ],
+    });
+    const cat = catalogo([gerada]);
+    const { camadas } = montarCamadas(cat, { hat: { id: "hat/tiara" } }, "male", "idle");
+    expect(camadas[0]!.gerado).toEqual({
+      origem: "roteador-transladado",
+      decidido_por: "medicao",
+    });
+  });
+
+  it("nao inventa procedencia em animacao original -- campo ausente", () => {
+    const cat = catalogo([peca({ id: "hair/afro", slot: "hair" })]);
+    const { camadas } = montarCamadas(cat, { hair: { id: "hair/afro" } }, "male", "idle");
+    expect(camadas[0]!.gerado).toBeUndefined();
+  });
+
   it("ordena por zPos crescente", () => {
     const cat = catalogo([
       { ...peca({ id: "a/x", slot: "a" }), camadas: [{ ordem: 1, zPos: 90, corpos: peca({ id: "a/x", slot: "a" }).camadas[0]!.corpos }] } as Item,

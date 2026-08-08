@@ -43,6 +43,14 @@ from collections import Counter, defaultdict
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FONTE = os.path.join(AQUI, "fontes", "lpc")
 SAIDA = os.path.join(AQUI, "saida")
+# aceites: decisao de entrada da arte gerada, versionada -- spec, decisao 11,
+# divida fechada aqui. NUNCA dentro de `saida/`: o build apaga `saida/`
+# inteiro a cada rodada (`shutil.rmtree`), e o aceite tem de sobreviver a isso.
+ACEITES = os.path.join(AQUI, "aceites")
+# saida (derivada, gitignored) do `preencher.py` -- os frames prontos do
+# transplante e o registro de procedencia (via, deslocamento, doadora) que o
+# roteador usou. Reconstruivel em minutos contra o `saida/` corrente.
+PREENCHIMENTO = os.path.join(AQUI, "preenchimento")
 
 # -- o recorte ---------------------------------------------------------------
 
@@ -113,6 +121,221 @@ TODAS_ANIMACOES = {
 def slug(s: str) -> str:
     s = re.sub(r"[^a-z0-9]+", "-", (s or "").lower())
     return s.strip("-") or "sem-nome"
+
+
+# -- consumo da arte gerada ---------------------------------------------------
+#
+# Fecha a divida da decisao 11: a arte que `preencher.py` gera nao entrava no
+# acervo, e o catalogo nao declarava procedencia. Duas entradas versionadas,
+# nenhuma dentro de `saida/`:
+#
+#   `aceites/aceites-<pin curto>.json` -- a POLITICA. Por (peca, animacao,
+#   camada): entra ou nao, e quem decidiu. Semeado com a classe que o parecer
+#   de 2026-08-08 (secao 3) auto-aceitou (a rota do roteador, `idle`); o
+#   transplante (`analoga`/`corpo`) so ganha entrada quando o dono revisar.
+#
+#   `preenchimento/preenchimento.json` -- a TECNICA. Por (peca, corpo, camada,
+#   animacao): COMO foi gerado (via, deslocamento, doadora). Derivado,
+#   gitignored, escrito por `preencher.py` -- reconstruivel em minutos contra
+#   o `saida/` corrente.
+#
+# O build cruza os dois: so entra o que a politica aceitou E que a tecnica
+# sabe gerar. `origem_de` traduz o `via` tecnico na ORIGEM que o catalogo
+# declara -- e o unico lugar que sabe o vocabulario das duas pontas.
+
+ORIGENS_DO_ROTEADOR = ("roteador-copia", "roteador-transladado")
+ORIGENS_DO_TRANSPLANTE = ("transplante-analoga", "transplante-corpo")
+
+
+def origem_de(animacao: str, via: str | None) -> str | None:
+    """Traduz o `via` do registro de `preenchimento.json` na ORIGEM do
+    catalogo (spec, decisao 11: "a peca marca no catalogo qual animacao e
+    gerada e de qual rota veio").
+
+    So `idle` passa pelo roteador (decisao 11b/11c) -- as outras animacoes
+    faltantes vao direto de transplante. `via` fora deste vocabulario (ex.:
+    "sem saida") nao tem origem: a peca fica de fora, comportamento da
+    decisao 12.
+    """
+    if animacao == "idle" and via == "transladar":
+        return "roteador-transladado"
+    if animacao == "idle" and via == "nao mexer":
+        return "roteador-copia"
+    if via == "analoga":
+        return "transplante-analoga"
+    if via == "corpo":
+        return "transplante-corpo"
+    return None
+
+
+def _origem_bate_no_transplante(entrada: dict, origem_atual: str, item_id: str,
+                                animacao: str) -> bool:
+    """So pro TRANSPLANTE: o aceite vale se a origem que ele registrou bate
+    com a que o registro tecnico produz agora.
+
+    O dono aceitou olhando um PNG especifico (uma doadora, um deslocamento).
+    Se `preencher.py` rodar de novo e a rota mudar (doadora nova, `analoga`
+    virou `corpo`), o aceite antigo ficaria vinculado a uma imagem que nao
+    existe mais -- aplicar mesmo assim seria arte diferente da que foi
+    revisada, sem erro nenhum.
+
+    NAO se aplica ao roteador: ali o aceite e de CLASSE (parecer 2026-08-08,
+    D2 3a -- "a rota do roteador... entra sem revisao peca a peca"), e
+    `roteador-copia`/`roteador-transladado` divergem legitimamente por corpo
+    (medido: 12 dos 150 pares id/camada tem `child` decidindo diferente dos
+    demais corpos, ex. `wings/lunar-wings`). Exigir a mesma origem em todo
+    corpo bloquearia decisao valida, nao pegaria decisao desatualizada.
+    """
+    esperado = entrada.get("origem")
+    if esperado is not None and esperado != origem_atual:
+        print(f"  ! aceite de transplante desatualizado ({esperado} -> "
+              f"{origem_atual}), ignorado: {item_id}/{animacao} -- recalibrar")
+        return False
+    return True
+
+
+def _gatilho_de_recuo(aceites: dict[tuple[str, str, int], dict]) -> bool:
+    """O gatilho de recuo do parecer 2026-08-08 (secao 6).
+
+    "Transladar auto-aceito pode regredir fora da amostra... uma unica
+    rejeicao de `transladar` pelo dono na fila de conferencia -> a peca sai do
+    acervo e a classe volta a exigir revisao ate recalibrar." O zero-regressao
+    que sustenta o auto-aceite e o MEDIDO, nao um teorema -- uma rejeicao real
+    e evidencia de que a amostra nao cobriu esse caso, e derruba a confianca
+    na classe inteira, nao so na peca.
+    """
+    return any(
+        e.get("origem") == "roteador-transladado"
+        and e.get("veredito") == "rejeitado"
+        and e.get("decidido_por") == "dono"
+        for e in aceites.values()
+    )
+
+
+def carregar_aceites(pin: str, raiz: str | None = None
+                     ) -> dict[tuple[str, str, int], dict]:
+    """As decisoes de entrada da arte gerada, por (id, animacao, camada).
+
+    So valem para o PIN EXATO do arquivo: aceite de acervo antigo nao pode
+    vazar pra um acervo novo sem re-conferencia (parecer 2026-08-08, secao 7 --
+    "a chave de localStorage ja carrega o pin; o arquivo herda isso").
+
+    Se o gatilho de recuo disparou (`_gatilho_de_recuo`), as decisoes
+    `medicao` -- nunca as do `dono` -- voltam a `pendente` nesta leitura: o
+    arquivo em disco nao muda, so o efeito no build.
+    """
+    raiz = raiz or ACEITES
+    pin8 = (pin or "")[:8]
+    caminho = os.path.join(raiz, f"aceites-{pin8}.json")
+    if not os.path.isfile(caminho):
+        return {}
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"  ! aceites ilegiveis, ignorados: {e}")
+        return {}
+    if d.get("pin") != pin:
+        lido = (d.get("pin") or "?")[:8]
+        print(f"  ! aceites de outro pin ({lido}) ignorados -- "
+              f"acervo atual e {pin[:8] if pin else '?'}")
+        return {}
+
+    fora: dict[tuple[str, str, int], dict] = {}
+    for e in d.get("aceites", []):
+        fora[(e["id"], e["animacao"], e["camada"])] = dict(e)
+
+    if _gatilho_de_recuo(fora):
+        print("  ! GATILHO DE RECUO: o dono rejeitou uma peca `transladar` -- "
+              "a classe medicao do roteador fica suspensa ate recalibrar "
+              "(parecer 2026-08-08, secao 6)")
+        for e in fora.values():
+            if e.get("decidido_por") == "medicao":
+                e["veredito"] = "pendente"
+    return fora
+
+
+def carregar_registro_geracao(raiz: str | None = None
+                              ) -> dict[tuple[str, str, int, str], dict]:
+    """O `preenchimento.json` que `preencher.py` escreveu, por
+    (id, corpo, camada, animacao) -- como cada lacuna foi gerada.
+
+    Ausente (peca sem `preencher.py` rodado) nao e erro: so significa que
+    nenhuma arte gerada entra neste build, mesmo que a politica tenha
+    aceitado -- o build nunca inventa pixel que nao foi gerado.
+    """
+    raiz = raiz or PREENCHIMENTO
+    caminho = os.path.join(raiz, "preenchimento.json")
+    if not os.path.isfile(caminho):
+        return {}
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"  ! preenchimento.json ilegivel, ignorado: {e}")
+        return {}
+    fora: dict[tuple[str, str, int, str], dict] = {}
+    for r in d.get("lacunas", []):
+        fora[(r["id"], r["corpo"], r["camada"], r["animacao"])] = r
+    return fora
+
+
+def carregar_frame_gerado(item_id: str, corpo: str, camada_idx: int,
+                          animacao: str, raiz: str | None = None):
+    """O PNG que `preencher.py` ja renderizou pra este transplante, ou `None`.
+
+    Mesmo caminho que `preencher.py` escreve
+    (`frames/<id>/<corpo>/c<camada>/<animacao>.png`).
+    """
+    from PIL import Image
+
+    raiz = raiz or PREENCHIMENTO
+    caminho = os.path.join(raiz, "frames", item_id.replace("/", "__"), corpo,
+                            f"c{camada_idx}", f"{animacao}.png")
+    if not os.path.isfile(caminho):
+        return None
+    try:
+        return Image.open(caminho).convert("RGBA")
+    except OSError:
+        return None
+
+
+def sheet_idle_do_roteador(im_walk, origem: str, dy: int, dx: int):
+    """A folha de `idle` que o roteador decidiu, no layout CRU do LPC (4
+    linhas, 2 quadros) -- pra reaproveitar o mesmo `recortar_frente` que toda
+    folha real passa.
+
+    Parte do frame 0 de CADA linha de direcao que este build usa, tirado do
+    `walk` REAL desta MESMA COR -- nunca do PNG que `preencher.py` ja
+    renderizou. Aquele usa uma unica cor de referencia (`preencher.py:100`,
+    `v["cores"].get("base", next(iter(...)))`), e a maioria das pecas legadas
+    tem mais de uma cor (304 das 552 celulas legadas medidas hoje): reusar o
+    PNG pintaria a faixa errada em toda cor que nao for a de referencia.
+    Sintetizando aqui, cada cor recebe o SEU proprio pixel.
+
+    k=0 e sempre copia de `walk` k=0 (decisao 11c, incondicional). k=1 e a
+    mesma copia ("roteador-copia") ou a translacao de `roteador.transladar`
+    ("roteador-transladado"), conforme o que o roteador decidiu pra esta peca
+    -- a MESMA decisao que `preencher.py` registrou, nunca recalculada aqui.
+    """
+    from PIL import Image
+    import numpy as np
+
+    from roteador import transladar as _transladar
+
+    altura_max = (max(l for _, l in DIRECOES) + 1) * ALTURA
+    folha = Image.new("RGBA", (2 * ALTURA, altura_max), (0, 0, 0, 0))
+    for _nome, linha in DIRECOES:
+        y = linha * ALTURA
+        if im_walk.size[1] < y + ALTURA:
+            continue  # walk tambem nao cobre esta direcao -- nada a copiar
+        k0 = im_walk.crop((0, y, ALTURA, y + ALTURA))
+        k1 = k0
+        if origem == "roteador-transladado":
+            k1 = Image.fromarray(_transladar(np.array(k0), dy, dx))
+        folha.alpha_composite(k0, (0, y))
+        folha.alpha_composite(k1, (ALTURA, y))
+    return folha
 
 
 # -- leitura dos sheet_definitions -------------------------------------------
@@ -723,7 +946,9 @@ def empacotar_por_teto(alturas: list[int], teto: int = TETO_DE_TEXTURA
     return grupos
 
 
-def montar_atlas(dirbase: str, cores: list[str | None]):
+def montar_atlas(dirbase: str, cores: list[str | None], item_id: str | None = None,
+                 camada_idx: int | None = None, corpo: str | None = None,
+                 aceites: dict | None = None, registro: dict | None = None):
     """
     Um atlas por (peca, camada, corpo): cada COR e uma faixa de 64px.
 
@@ -732,21 +957,34 @@ def montar_atlas(dirbase: str, cores: list[str | None]):
     arquivos isso e 1,4 MB -- alem de 10 mil entradas no git e 25 requests para
     ciclar as cores de uma peca em vez de um.
 
-    Devolve (imagem, [(animacao, frames, x)], {cor: y}) ou (None, [], {}).
+    `item_id`/`camada_idx`/`corpo`/`aceites`/`registro` sao o consumo da arte
+    gerada (decisao 11): quando presentes, `montar_folha` completa lacunas
+    aceitas com arte sintetica antes de empacotar. A cor de REFERENCIA (a
+    primeira da lista, `cores[0]`) e a UNICA que pode receber transplante --
+    e a mesma cor que `preencher.py` usou para gerar aquele PNG, e colar num
+    slot de cor diferente pintaria a peca errada.
+
+    Devolve (imagem, [(animacao, frames, x)], {cor: y}, {faixa: amostra},
+    {animacao: procedencia}) ou (None, [], {}, {}, {}).
     """
     from PIL import Image
 
     faixas = []
     mapa_anim: list[tuple[str, int, int]] = []
+    procedencias: dict[str, dict] = {}
+    cor_referencia = cores[0] if cores else None
     for cor in cores:
-        tira, mapa = montar_folha(dirbase, cor)
+        tira, mapa, proc = montar_folha(
+            dirbase, cor, item_id, camada_idx, corpo, aceites, registro,
+            eh_referencia=(cor == cor_referencia))
         if tira is None:
             continue
         if not mapa_anim:
             mapa_anim = mapa
         faixas.append((cor or "base", tira))
+        procedencias.update(proc)
     if not faixas:
-        return None, [], {}, {}
+        return None, [], {}, {}, {}
 
     import numpy as np
 
@@ -763,10 +1001,13 @@ def montar_atlas(dirbase: str, cores: list[str | None]):
             a = amostra_da_faixa(np.array(tira.convert("RGBA")))
             if a:
                 amostras[nome] = a
-    return atlas, mapa_anim, por_cor, amostras
+    return atlas, mapa_anim, por_cor, amostras, procedencias
 
 
-def montar_folha(dirbase: str, cor_alvo: str | None):
+def montar_folha(dirbase: str, cor_alvo: str | None, item_id: str | None = None,
+                 camada_idx: int | None = None, corpo: str | None = None,
+                 aceites: dict | None = None, registro: dict | None = None,
+                 eh_referencia: bool = False):
     """
     Concatena as 5 animacoes (so a frente) numa TIRA de 64px de altura.
 
@@ -775,11 +1016,30 @@ def montar_folha(dirbase: str, cor_alvo: str | None):
     medido, o padding quase dobrava o acervo (34 MB contra os 8 previstos).
     Concatenar lado a lado da area exatamente igual a soma dos recortes.
 
-    Devolve (imagem, [(animacao, frames, x)]) ou (None, []).
+    Consumo da arte GERADA -- spec, decisao 11, divida fechada aqui. So entra
+    o que `aceites` marca `aceito` para (`item_id`, animacao, `camada_idx`) E
+    que `registro` (o `preenchimento.json`) sabe gerar. Pendente e rejeitado
+    NAO entram -- a peca segue no comportamento da decisao 12 (parada, com
+    aviso), sem terceiro caminho.
+
+    Duas rotas, tratadas diferente porque a garantia por tras de cada uma e
+    diferente:
+
+    - roteador (so `idle`, decisao 11b/11c): sintetizado por
+      `sheet_idle_do_roteador`, do frame 0 REAL de `walk` desta MESMA cor.
+      Entra em QUALQUER cor -- o roteador so decide um deslocamento (dy,dx),
+      que vale igual pra qualquer paleta da mesma peca.
+    - transplante (`analoga`/`corpo`): o PNG que `preencher.py` ja renderizou,
+      colado como esta. So entra na cor de REFERENCIA (`eh_referencia`): ele
+      foi derivado de uma unica cor, e nao ha como saber se serve pra outra.
+
+    Devolve (imagem, [(animacao, frames, x)], {animacao: procedencia}) ou
+    (None, [], {}).
     """
     from PIL import Image
 
     faixas = []
+    im_walk = None
     for anim in ANIMACOES:
         achados = arquivos_da_animacao(dirbase, anim)
         if not achados:
@@ -798,10 +1058,38 @@ def montar_folha(dirbase: str, cor_alvo: str | None):
         if im.size[1] < (LINHA_DA_FRENTE + 1) * ALTURA:
             continue  # folha fora do layout universal de 4 direcoes
         faixas.append((anim, im))
+        if anim == "walk":
+            im_walk = im
+
+    procedencias: dict[str, dict] = {}
+    presentes = {a for a, _ in faixas}
+    tem_consumo = item_id is not None and aceites is not None and registro is not None
+
+    # roteador: so `idle`, e so quando `walk` de fato existe nesta cor -- e a
+    # base de que ele parte (decisao 11c). Vale para QUALQUER cor.
+    if tem_consumo and "idle" not in presentes and im_walk is not None:
+        entrada = aceites.get((item_id, "idle", camada_idx))
+        linha = registro.get((item_id, corpo, camada_idx, "idle"))
+        if entrada and entrada.get("veredito") == "aceito" and linha:
+            # o aceite do roteador e de CLASSE, nao por corpo -- ver o
+            # docstring de `_origem_bate_no_transplante` pro porque de nao
+            # exigir a mesma origem aqui
+            origem = origem_de("idle", linha.get("via"))
+            if origem in ORIGENS_DO_ROTEADOR:
+                dy, dx = linha.get("deslocamento") or (0, 0)
+                folha = sheet_idle_do_roteador(im_walk, origem, dy, dx)
+                faixas.append(("idle", folha))
+                presentes.add("idle")
+                procedencias["idle"] = {
+                    "origem": origem,
+                    "decidido_por": entrada.get("decidido_por", "dono"),
+                }
+
     if not faixas:
-        return None, []
+        return None, [], {}
 
     # cada animacao ocupa as 4 direcoes lado a lado: 4x a largura de antes
+    faixas.sort(key=lambda fa: ANIMACOES.index(fa[0]))
     largura = sum(im.size[0] for _, im in faixas) * len(DIRECOES)
     tira = Image.new("RGBA", (largura, ALTURA), (0, 0, 0, 0))
     mapa = []
@@ -820,9 +1108,56 @@ def montar_folha(dirbase: str, cor_alvo: str | None):
             continue
         mapa.append((anim, larg_anim // ALTURA, x))
         x += larg_anim * len(DIRECOES)
+
+    # transplante: o PNG que `preencher.py` ja renderizou entra DIRETO -- ele
+    # ja nasce no layout final (direcoes lado a lado), e passar por
+    # `recortar_frente` so pra desfazer e refazer o mesmo layout seria
+    # trabalho sem proposito. So a cor de referencia recebe.
+    if tem_consumo and eh_referencia:
+        for falta in ANIMACOES:
+            if falta in presentes:
+                continue
+            entrada = aceites.get((item_id, falta, camada_idx))
+            if not entrada or entrada.get("veredito") != "aceito":
+                continue
+            linha = registro.get((item_id, corpo, camada_idx, falta))
+            if not linha:
+                continue
+            origem = origem_de(falta, linha.get("via"))
+            if origem not in ORIGENS_DO_TRANSPLANTE:
+                continue
+            if not _origem_bate_no_transplante(entrada, origem, item_id, falta):
+                continue
+            pronto = carregar_frame_gerado(item_id, corpo, camada_idx, falta)
+            if pronto is None:
+                continue
+            n_dir_gerado = max(1, linha.get("direcoes") or 1)
+            frames_gerado = pronto.size[0] // (ALTURA * n_dir_gerado)
+            if frames_gerado < 1 or pronto.size[0] != frames_gerado * ALTURA * n_dir_gerado:
+                print(f"  ! frame gerado com largura inesperada, ignorado: "
+                      f"{item_id}/{corpo}/{falta}")
+                continue
+            largura_bloco = frames_gerado * ALTURA * len(DIRECOES)
+            nova = Image.new(
+                "RGBA", (tira.size[0] + largura_bloco, ALTURA), (0, 0, 0, 0))
+            nova.alpha_composite(tira, (0, 0))
+            for i in range(min(n_dir_gerado, len(DIRECOES))):
+                bloco = pronto.crop((
+                    i * frames_gerado * ALTURA, 0,
+                    (i + 1) * frames_gerado * ALTURA, ALTURA))
+                nova.alpha_composite(
+                    bloco, (tira.size[0] + i * frames_gerado * ALTURA, 0))
+            mapa.append((falta, frames_gerado, tira.size[0]))
+            tira = nova
+            presentes.add(falta)
+            procedencias[falta] = {
+                "origem": origem,
+                "decidido_por": entrada.get("decidido_por", "dono"),
+            }
+
     if not mapa:
-        return None, []
-    return tira, mapa
+        return None, [], {}
+    return tira, mapa, procedencias
 
 
 # -- creditos ----------------------------------------------------------------
@@ -861,6 +1196,16 @@ def main() -> int:
             pin = f.read().strip()
     except OSError:
         pass
+
+    # o consumo da arte gerada (decisao 11): politica (aceites) + tecnica
+    # (registro). Os dois sao opcionais -- sem eles o build se comporta
+    # exatamente como antes desta divida fechar, nada gerado entra.
+    aceites = carregar_aceites(pin)
+    registro = carregar_registro_geracao()
+    if aceites:
+        print(f"aceites carregados: {len(aceites)} decisoes (pin {pin[:8]})")
+    if registro:
+        print(f"registro de geracao carregado: {len(registro)} lacunas")
 
     # A contagem do build ANTERIOR, lida antes de apagar a saida: perda de cor
     # e invisivel (609 itens continuam 609 enquanto as cores caem), e ja
@@ -901,6 +1246,9 @@ def main() -> int:
     sem_arte: list[str] = []
     autores: set[str] = set()
     licencas_vistas: Counter = Counter()
+    # quantas animacoes entraram GERADAS no catalogo, por origem -- pro
+    # relatorio poder dizer, sem precisar abrir o catalogo.json inteiro
+    contagem_gerado: Counter = Counter()
 
     for d in defs:
         licenca = licencas(d)
@@ -939,6 +1287,10 @@ def main() -> int:
         for ordem, camada in camadas(d):
             zpos = camada.get("zPos", 0)
             variantes: dict[str, dict] = {}
+            # posicao que esta camada VAI ocupar em `entrada["camadas"]" --
+            # e a mesma chave "camada" que `preencher.py`/`aceites` usam, e so
+            # e estavel enquanto a ordem de insercao nao mudar
+            camada_idx = len(entrada["camadas"])
             for corpo in CORPOS:
                 dirbase = camada.get(corpo)
                 if not isinstance(dirbase, str) or not dirbase:
@@ -956,17 +1308,27 @@ def main() -> int:
                 if not cores:
                     continue
 
-                atlas, mapa, por_cor, amostras = montar_atlas(dirbase, cores)
+                atlas, mapa, por_cor, amostras, procedencias = montar_atlas(
+                    dirbase, cores, item_id, camada_idx, corpo, aceites, registro)
                 if atlas is None:
                     continue
                 cores_da_arte |= cores_de(atlas)
+                for a in procedencias:
+                    contagem_gerado[procedencias[a]["origem"]] += 1
                 # `arq` e o deslocamento final saem na 2a fase, quando as pecas
                 # do mesmo slot viram um atlas so
                 variante = {
                     "arq": None,
                     # `x` desloca a animacao na tira; `y` desloca a cor no atlas
                     "animacoes": [
-                        {"nome": a, "frames": n, "x": x} for a, n, x in mapa
+                        {
+                            "nome": a, "frames": n, "x": x,
+                            # procedencia (decisao 11): so animacao GERADA
+                            # carrega o campo -- ausencia e "arte original",
+                            # sem precisar adivinhar
+                            **({"gerado": procedencias[a]} if a in procedencias else {}),
+                        }
+                        for a, n, x in mapa
                     ],
                     "cores": por_cor,
                     # a cor de cada faixa, para o painel desenhar o mesmo
@@ -975,7 +1337,7 @@ def main() -> int:
                 }
                 variantes[corpo] = variante
                 pendentes[(d["_slot"], ordem, corpo)].append(
-                    (variante, dirbase, cores)
+                    (variante, dirbase, cores, item_id, camada_idx)
                 )
                 alguma = True
 
@@ -1043,7 +1405,13 @@ def main() -> int:
     from PIL import Image
 
     for (slot, ordem, corpo), lista in sorted(pendentes.items()):
-        tiras = [montar_atlas(db, cs)[0] for _, db, cs in lista]
+        # a mesma peca gerada tem de ir pro atlas final tambem -- essa
+        # re-renderizacao (existente, nao desta mudanca) e determinista, entao
+        # repassar item_id/camada_idx/aceites/registro reproduz o mesmo pixel
+        tiras = [
+            montar_atlas(db, cs, iid, cidx, corpo, aceites, registro)[0]
+            for _, db, cs, iid, cidx in lista
+        ]
         alturas = [t.size[1] for t in tiras]
         for n, grupo in enumerate(empacotar_por_teto(alturas)):
             largura = max(tiras[i].size[0] for i in grupo)
@@ -1182,6 +1550,16 @@ def main() -> int:
         f"- itens SEM traducao (ficam com o nome original): "
         f"**{len(sem_traducao)}**",
         f"- slots com rotulo em pt-BR: **{len(rotulos_de_slot)}**", "",
+        "## Arte gerada (decisao 11)", "",
+        f"- aceites carregados: **{len(aceites)}** decisoes (pin {pin[:8]})",
+        f"- lacunas no registro de geracao: **{len(registro)}**",
+        "| origem | animacoes entraram |", "|---|---|",
+    ]
+    for origem in ORIGENS_DO_ROTEADOR + ORIGENS_DO_TRANSPLANTE:
+        linhas.append(f"| {origem} | {contagem_gerado.get(origem, 0)} |")
+    linhas += [
+        "", f"Total de animacoes gerado no catalogo: "
+        f"**{sum(contagem_gerado.values())}**", "",
     ]
     if sem_traducao:
         linhas += ["<details><summary>sem traducao</summary>", ""]
@@ -1205,6 +1583,10 @@ def main() -> int:
     print(f"excluidos: {len(fora_gpl)} GPL-only, {len(sem_arte)} sem arte")
     print(f"canais de cor mudos: {len(canais_mudos)}")
     print(f"itens sem nome pt-BR: {len(sem_traducao)} de {len(catalogo)}")
+    if contagem_gerado:
+        print(f"animacoes geradas no catalogo: {sum(contagem_gerado.values())}")
+        for k, v in contagem_gerado.most_common():
+            print(f"   {k:22s} {v:5d}")
     print(f"relatorio: {os.path.relpath(os.path.join(SAIDA, 'relatorio.md'), AQUI)}")
     return 0
 

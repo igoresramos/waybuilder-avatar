@@ -1,0 +1,1206 @@
+{
+ "schema": 1,
+ "pin": "0f898bb675a1abe16ce430e82e3bf9daed278690",
+ "aceites": [
+  {
+   "id": "apron/apron",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "apron/apron-full",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "apron/apron-half",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "backpack/backpack",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "backpack/basket",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "backpack/basket",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "backpack/jetpack",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "backpack/square-pack",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "backpack_straps/straps",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "bandages/bandages",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "belt/belly-belt",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "belt/double-belt",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "belt/formal-belt",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "belt/leather-belt",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "belt/leather-belt-alt",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "belt/loose-belt",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "belt/mage-belt",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "belt/robe-belt",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "body/skeleton",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "body/zombie",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "buckles/buckles",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "cargo/jetpack-fins",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "cargo/ore",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "cargo/ore",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "cargo/wood",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "cargo/wood",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/blouse",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/child-shirts",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/collared-formal-longsleeve",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/longsleeve",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/longsleeve-blouse",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/longsleeve-laced",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/robe",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/sara-tunic",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/scoop",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/shortsleeve",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/sleeveless",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/sleeveless-laced",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/sleeveless-striped",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/striped-collared-formal-longsleeve",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/tanktop",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "clothes/tunic",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "earrings/emerald-earrings",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "earrings/moon-earrings",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "earrings/pear-earrings",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "earrings/princess-earrings",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "earrings/stud-earrings",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "hairextl/left-xlong-braid",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "hairextr/right-xlong-braid",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "jacket/collared-coat",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "jacket/frock-coat",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "jacket/iverness-cloak",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "jacket/santa-coat",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "jacket/tabard",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "jacket/trench-coat",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "jacket_collar/frock-collar",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "jacket_pockets/jacket-pockets",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "jacket_trim/frock-coat-buttons",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "jacket_trim/frock-coat-lace",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "jacket_trim/frock-coat-lapel",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "legs/child-pants",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "legs/child-skirts",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "legs/pregnancy-pants",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "quiver/quiver",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "sash/narrow-sash",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "sash/sash",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "sash/waistband",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/crusader-shield",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/crusader-shield",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/kite",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/plus-shield",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/plus-shield",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/round-shield",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/scutum-shield",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/scutum-shield",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/spartan-shield",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/spartan-shield",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/two-engrailed-shield",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield/two-engrailed-shield",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield_trim/scutum-shield-trim",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield_trim/scutum-shield-trim",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield_trim/two-engrailed-shield-trim",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "shield_trim/two-engrailed-shield-trim",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "vest/corset",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/axe",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/cane",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/crossbow",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/crossbow",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/dagger",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/dagger",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/diamond-staff",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/diamond-staff",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/flail",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/flail",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/glowsword",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/glowsword",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/gnarled-staff",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/gnarled-staff",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/halberd",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/halberd",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/hammer",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/hoe",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/hoe",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/longsword",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/longsword",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/loop-staff",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/loop-staff",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/mace",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/mace",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/pickaxe",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/rapier",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/rapier",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/s-staff",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/s-staff",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/saber",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/saber",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/scythe",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/scythe",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/shovel",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/shovel",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/simple-staff",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/simple-staff",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/slingshot",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/slingshot",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/spear",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/spear",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/waraxe",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/waraxe",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/watering-can",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon/watering-can",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon_magic_crystal/crystal",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "weapon_magic_crystal/crystal",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/dragonfly-wings",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/dragonfly-wings",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/lunar-wings",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/lunar-wings",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/monarch-wings",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/monarch-wings",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/pixie-wings",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/pixie-wings",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/transparent-dragonfly-wings",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/transparent-dragonfly-wings",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/transparent-pixie-wings",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings/transparent-pixie-wings",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-transladado",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings_dots/monarch-wings-dots",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings_dots/monarch-wings-dots",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings_edge/monarch-wings-edge",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wings_edge/monarch-wings-edge",
+   "animacao": "idle",
+   "camada": 1,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wound_arm/arm",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  },
+  {
+   "id": "wound_ribs/ribs",
+   "animacao": "idle",
+   "camada": 0,
+   "origem": "roteador-copia",
+   "veredito": "aceito",
+   "decidido_por": "medicao"
+  }
+ ]
+}

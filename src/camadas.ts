@@ -129,6 +129,9 @@ export function montarCamadas(
         zPos: camada.zPos,
         slot,
         ordem: camada.ordem,
+        // (decisao 11) o app precisa poder distinguir arte gerada da
+        // original sem adivinhar -- so propaga quando existe, nunca `undefined`
+        ...(anim.gerado ? { gerado: anim.gerado } : {}),
         ...(recolors.length > 0 ? { recolor: recolors } : {}),
       });
       desenhou = true;

@@ -9,11 +9,31 @@
 /** Onde a peca fica no boneco. Peca do mesmo slot e mutuamente exclusiva. */
 export type Slot = string;
 
+/** De onde veio uma animacao SINTETICA -- nunca aparece em arte original. */
+export type OrigemGerada =
+  | "roteador-copia"
+  | "roteador-transladado"
+  | "transplante-analoga"
+  | "transplante-corpo";
+
+/** Procedencia da arte gerada (spec, decisao 11). */
+export interface Procedencia {
+  origem: OrigemGerada;
+  /** Quem aceitou a entrada: `medicao` (classe auto-aceita) ou `dono`. */
+  decidido_por: "medicao" | "dono";
+}
+
 export interface Animacao {
   nome: string;
   frames: number;
   /** Deslocamento horizontal da animacao dentro da tira. */
   x: number;
+  /**
+   * Presente SO quando a animacao entrou GERADA (decisao 11) -- ausencia e
+   * "arte original", sem o app precisar adivinhar. `build.py` so grava isto
+   * pra lacuna com aceite `aceito`; pendente e rejeitado nunca entram.
+   */
+  gerado?: Procedencia;
 }
 
 export interface Variante {
@@ -142,6 +162,13 @@ export interface CamadaDesenhavel {
   zPos: number;
   slot: Slot;
   ordem: number;
+  /**
+   * Procedencia, quando esta camada desenha animacao GERADA (decisao 11).
+   * Ausente = arte original. Propagado aqui, e nao so no `Item` do catalogo,
+   * porque e a `CamadaDesenhavel` que o app de fato desenha -- sem isto ele
+   * teria de re-derivar a mesma busca que `montarCamadas` ja fez.
+   */
+  gerado?: Procedencia;
   /** Recolors a aplicar em runtime, um por canal pedido. */
   recolor?: {
     /** Material do CANAL -- decide de onde sai a rampa de origem. */

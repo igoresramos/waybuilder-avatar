@@ -18,6 +18,8 @@ export type {
   Composicao,
   Escolha,
   Item,
+  OrigemGerada,
+  Procedencia,
   Selecao,
   Slot,
   Variante,
