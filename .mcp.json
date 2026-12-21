@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cerebro": {
+      "command": "node",
+      "args": [
+        "-e",
+        "import(require('url').pathToFileURL(require('os').homedir()+'/dev/nimbulus-agentes/mcp/cerebro.mjs'))"
+      ],
+      "alwaysLoad": true
+    }
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "includeGitInstructions": false,
+  "autoMemoryEnabled": false,
+  "disableClaudeAiConnectors": true,
+  "enabledMcpjsonServers": [
+    "cerebro"
+  ],
+  "enabledPlugins": {
+    "skill-creator@claude-plugins-official": false,
+    "vercel@claude-plugins-official": false,
+    "clangd-lsp@claude-plugins-official": false
+  },
+  "claudeMdExcludes": [
+    "**/Users/*/.claude/CLAUDE.md",
+    "**/Users/*/.claude/rules/**",
+    "**/home/*/.claude/CLAUDE.md",
+    "**/home/*/.claude/rules/**",
+    "**/dev/nimbulus-agentes/cerebro/CLAUDE.md",
+    "**/dev/nimbulus-agentes/cerebro/regras/**",
+    "**/dev/maquina/claude/**"
+  ],
+  "permissions": {
+    "deny": [
+      "AskUserQuestion",
+      "Agent(web-fetch)",
+      "Workflow",
+      "ReportFindings",
+      "ScheduleWakeup",
+      "DesignSync",
+      "NotebookEdit",
+      "RemoteTrigger",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "MarkChapter",
+      "Skill",
+      "Grep",
+      "Glob",
+      "Agent(Plan)",
+      "Agent(claude)",
+      "Agent(statusline-setup)",
+      "Agent(orcamentos-leitor)",
+      "Agent(Explore)",
+      "Agent(decisor)",
+      "Artifact",
+      "ArtifactComments",
+      "ArtifactData",
+      "mcp__claude-artifacts",
+      "mcp__claude-code-remote__get_environment",
+      "mcp__claude-code-remote__create_trigger",
+      "mcp__claude-code-remote__update_trigger",
+      "mcp__claude-code-remote__delete_trigger",
+      "mcp__claude-code-remote__list_triggers",
+      "mcp__claude-code-remote__fire_trigger",
+      "mcp__claude-code-remote__get_trigger",
+      "mcp__claude-code-remote__add_repo",
+      "mcp__claude-code-remote__register_repo_root",
+      "mcp__claude-code-remote__list_repos",
+      "mcp__claude-code-remote__request_computer_folder",
+      "mcp__claude-code-remote__list_computer_folders",
+      "mcp__claude-code-remote__confirm_repository_trust",
+      "mcp__claude-code-remote__watch_url",
+      "mcp__claude-code-remote__unwatch_url",
+      "mcp__claude-code-remote__subscribe_pr_activity",
+      "mcp__claude-code-remote__unsubscribe_pr_activity",
+      "mcp__claude-code-remote__set_session_tags",
+      "mcp__claude-code-remote__get_event",
+      "mcp__claude-code-remote__interrupt_session",
+      "mcp__claude-code-remote__unarchive_session",
+      "mcp__claude-code-remote__report_preview_port",
+      "mcp__claude-code-remote__send_message",
+      "mcp__claude-code-remote__list_sessions",
+      "mcp__claude-code-remote__create_session",
+      "mcp__claude-code-remote__archive_session",
+      "mcp__claude-code-remote__set_session_title",
+      "mcp__claude-code-remote__list_environments",
+      "mcp__claude-code-remote__list_events",
+      "SuggestPluginInstall",
+      "SearchPlugins",
+      "ListPlugins",
+      "SuggestSkills",
+      "SearchSkills",
+      "ListSkills",
+      "mcp__Claude_Browser",
+      "mcp__computer-use",
+      "mcp__visualize",
+      "mcp__terminal",
+      "mcp__scheduled-tasks",
+      "mcp__mcp-registry",
+      "mcp__ccd_turn",
+      "mcp__ccd_session_mgmt",
+      "mcp__ccd_sidebar",
+      "mcp__ccd_settings",
+      "mcp__ccd_view",
+      "mcp__ccd_window",
+      "mcp__ccd_host",
+      "mcp__ccd_pr",
+      "mcp__ccd_connectors",
+      "mcp__ccd_directory",
+      "mcp__ec0b8a01-b774-4a31-8a9c-6af9dd534ece",
+      "mcp__f08800e5-3ac5-42a4-b03a-20ded822e735",
+      "mcp__46fa1abc-e2f6-4684-b243-390593073fe5",
+      "mcp__1b65400b-6f1b-4083-935c-b254b08b07ae",
+      "mcp__4f3883aa-7acc-4a8e-9e47-794669412518",
+      "mcp__1a59c906-04da-521d-bda7-7f71b9f9e01c",
+      "mcp__44853f69-0df4-406b-83d1-3bc7f2c2769b",
+      "mcp__85f96f3f-b1cf-49ad-affc-121c8fe22a74",
+      "mcp__ccd_session__dismiss_task",
+      "mcp__ccd_session__hand_off_to_session",
+      "mcp__ccd_session__list_start_targets",
+      "mcp__ccd_session__mark_chapter",
+      "mcp__ccd_session__move_to_cloud",
+      "mcp__ccd_session__read_widget_context",
+      "mcp__ccd_session__start_session"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "timeout": 15,
+            "command": "node \"$HOME/dev/nimbulus-agentes/mcp/ao-abrir.mjs\""
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "timeout": 15,
+            "command": "node \"$HOME/dev/nimbulus-agentes/mcp/ao-abrir.mjs\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "timeout": 5,
+            "command": "node \"$HOME/dev/nimbulus-agentes/mcp/ao-pedir.mjs\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*|Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "timeout": 20,
+            "onFailure": "block",
+            "command": "T=\"$HOME/dev/nimbulus-agentes/mcp/trava.py\"; E=\"$(cat)\"; if [ ! -f \"$T\" ]; then case \"$E\" in *'\"command\":\"git -C ~/dev/nimbulus-agentes pull --ff-only\"'*) exit 0;; esac; fi; if command -v py >/dev/null 2>&1; then printf %s \"$E\" | py -3 -X utf8 \"$T\"; else printf %s \"$E\" | python3 -X utf8 \"$T\"; fi || { echo \"A trava nao rodou, e sem ela nada passa. Se falta $T, rode so isto: git -C ~/dev/nimbulus-agentes pull --ff-only (sem mais nada no comando). Senao, confira o Python.\" >&2; exit 2; }"
+          }
+        ]
+      }
+    ]
+  },
+  "skillOverrides": {
+    "android-widget-builder": "user-invocable-only",
+    "android-widget-builder:android-widget-builder": "user-invocable-only",
+    "anthropic-skills:android-widget-builder": "user-invocable-only",
+    "anthropic-skills:built-in-browser": "user-invocable-only",
+    "anthropic-skills:chrome-browser": "user-invocable-only",
+    "anthropic-skills:computer-use": "user-invocable-only",
+    "anthropic-skills:deep-research": "user-invocable-only",
+    "anthropic-skills:docs": "user-invocable-only",
+    "anthropic-skills:docx": "user-invocable-only",
+    "anthropic-skills:google-workspace": "user-invocable-only",
+    "anthropic-skills:grill-me": "user-invocable-only",
+    "anthropic-skills:grill-me-live": "user-invocable-only",
+    "anthropic-skills:grill-me-picker": "user-invocable-only",
+    "anthropic-skills:import-memory": "user-invocable-only",
+    "anthropic-skills:iphone-widget-builder": "user-invocable-only",
+    "anthropic-skills:morning": "user-invocable-only",
+    "anthropic-skills:pdf": "user-invocable-only",
+    "anthropic-skills:pptx": "user-invocable-only",
+    "anthropic-skills:skill-creator": "user-invocable-only",
+    "anthropic-skills:xlsx": "user-invocable-only",
+    "batch": "user-invocable-only",
+    "built-in-browser": "user-invocable-only",
+    "built-in-browser:built-in-browser": "user-invocable-only",
+    "chrome-browser": "user-invocable-only",
+    "chrome-browser:chrome-browser": "user-invocable-only",
+    "claude-api": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "code-review": "user-invocable-only",
+    "computer-use": "user-invocable-only",
+    "computer-use:computer-use": "user-invocable-only",
+    "dataviz": "user-invocable-only",
+    "debug": "user-invocable-only",
+    "deep-research": "user-invocable-only",
+    "deep-research:deep-research": "user-invocable-only",
+    "design": "user-invocable-only",
+    "design-sync": "user-invocable-only",
+    "docs": "user-invocable-only",
+    "docs:docs": "user-invocable-only",
+    "doctor": "user-invocable-only",
+    "docx": "user-invocable-only",
+    "docx:docx": "user-invocable-only",
+    "eval-builder": "user-invocable-only",
+    "fewer-permission-prompts": "user-invocable-only",
+    "google-workspace": "user-invocable-only",
+    "google-workspace:google-workspace": "user-invocable-only",
+    "grill-me": "user-invocable-only",
+    "grill-me-live": "user-invocable-only",
+    "grill-me-live:grill-me-live": "user-invocable-only",
+    "grill-me-picker": "user-invocable-only",
+    "grill-me-picker:grill-me-picker": "user-invocable-only",
+    "grill-me:grill-me": "user-invocable-only",
+    "grilling": "user-invocable-only",
+    "import-memory": "user-invocable-only",
+    "import-memory:import-memory": "user-invocable-only",
+    "iphone-widget-builder": "user-invocable-only",
+    "iphone-widget-builder:iphone-widget-builder": "user-invocable-only",
+    "loop": "user-invocable-only",
+    "maestri": "user-invocable-only",
+    "maestri-chat": "user-invocable-only",
+    "maestri-computer": "user-invocable-only",
+    "maestri-manager": "user-invocable-only",
+    "maestri-portal": "user-invocable-only",
+    "maestri-portal-devices": "user-invocable-only",
+    "maestri-routines": "user-invocable-only",
+    "maestri-workspace": "user-invocable-only",
+    "morning": "user-invocable-only",
+    "morning:morning": "user-invocable-only",
+    "pdf": "user-invocable-only",
+    "pdf:pdf": "user-invocable-only",
+    "placa": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "pptx": "user-invocable-only",
+    "pptx:pptx": "user-invocable-only",
+    "run": "user-invocable-only",
+    "run-skill-generator": "user-invocable-only",
+    "schedule": "user-invocable-only",
+    "simplify": "user-invocable-only",
+    "skill-creator": "user-invocable-only",
+    "skill-creator:skill-creator": "user-invocable-only",
+    "update-config": "user-invocable-only",
+    "use-railway": "user-invocable-only",
+    "verify": "user-invocable-only",
+    "workflow-authoring": "user-invocable-only",
+    "xlsx": "user-invocable-only",
+    "xlsx:xlsx": "user-invocable-only"
+  },
+  "deniedMcpServers": [
+    {
+      "serverName": "railway"
+    },
+    {
+      "serverName": "blender"
+    },
+    {
+      "serverName": "claude-artifacts"
+    },
+    {
+      "serverName": "ec0b8a01-b774-4a31-8a9c-6af9dd534ece"
+    },
+    {
+      "serverName": "f08800e5-3ac5-42a4-b03a-20ded822e735"
+    },
+    {
+      "serverName": "46fa1abc-e2f6-4684-b243-390593073fe5"
+    },
+    {
+      "serverName": "1b65400b-6f1b-4083-935c-b254b08b07ae"
+    },
+    {
+      "serverName": "4f3883aa-7acc-4a8e-9e47-794669412518"
+    },
+    {
+      "serverName": "1a59c906-04da-521d-bda7-7f71b9f9e01c"
+    },
+    {
+      "serverName": "44853f69-0df4-406b-83d1-3bc7f2c2769b"
+    },
+    {
+      "serverName": "85f96f3f-b1cf-49ad-affc-121c8fe22a74"
+    },
+    {
+      "serverName": "Claude_Browser"
+    },
+    {
+      "serverName": "computer-use"
+    },
+    {
+      "serverName": "visualize"
+    },
+    {
+      "serverName": "terminal"
+    },
+    {
+      "serverName": "scheduled-tasks"
+    },
+    {
+      "serverName": "mcp-registry"
+    },
+    {
+      "serverName": "ccd_turn"
+    },
+    {
+      "serverName": "ccd_session_mgmt"
+    },
+    {
+      "serverName": "ccd_sidebar"
+    },
+    {
+      "serverName": "ccd_settings"
+    },
+    {
+      "serverName": "ccd_view"
+    },
+    {
+      "serverName": "ccd_window"
+    },
+    {
+      "serverName": "ccd_host"
+    },
+    {
+      "serverName": "ccd_pr"
+    },
+    {
+      "serverName": "ccd_connectors"
+    },
+    {
+      "serverName": "ccd_directory"
+    }
+  ]
+}

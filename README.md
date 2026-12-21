@@ -65,3 +65,9 @@ escritos do zero a partir do `PALETTE_RECOLOR_GUIDE.md` deles.
 Hoje, ninguem -- o renderer do Waybuilder e o passo 2 da spec e ainda nao
 existe. Como o acervo chega ao build do app (submodule, pacote npm ou fetch) e
 decisao em aberto, registrada no item 2 de "Aberto" na spec.
+
+## Drive
+
+O que é gerado ou binário deste repo fica no Drive, e não no git (regra git x Drive, nimbulus-agentes#10): rodada de teste em `Temporário/<data>-<assunto>/`, versão aprovada em `Final/`, o que foi fabricado em `Fabricado/`.
+
+Drive: Projetos/waybuilder-avatar/waybuilder-avatar
