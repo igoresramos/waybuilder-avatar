@@ -14,3 +14,4 @@ node_modules/
 # de peso alto (15 mil PNGs). O que importa versionar e a PROCEDENCIA, que vai
 # no catalogo quando o passo entrar no build.
 preenchimento/
+.claude/worktrees/
