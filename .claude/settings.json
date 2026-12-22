@@ -21,7 +21,6 @@
   ],
   "permissions": {
     "deny": [
-      "AskUserQuestion",
       "Agent(web-fetch)",
       "Workflow",
       "ReportFindings",
