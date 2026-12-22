@@ -70,10 +70,8 @@
       "mcp__claude-code-remote__report_preview_port",
       "mcp__claude-code-remote__send_message",
       "mcp__claude-code-remote__list_sessions",
-      "mcp__claude-code-remote__create_session",
       "mcp__claude-code-remote__archive_session",
       "mcp__claude-code-remote__set_session_title",
-      "mcp__claude-code-remote__list_environments",
       "mcp__claude-code-remote__list_events",
       "SuggestPluginInstall",
       "SearchPlugins",
@@ -82,7 +80,6 @@
       "SearchSkills",
       "ListSkills",
       "mcp__Claude_Browser",
-      "mcp__computer-use",
       "mcp__visualize",
       "mcp__terminal",
       "mcp__scheduled-tasks",
@@ -107,11 +104,9 @@
       "mcp__85f96f3f-b1cf-49ad-affc-121c8fe22a74",
       "mcp__ccd_session__dismiss_task",
       "mcp__ccd_session__hand_off_to_session",
-      "mcp__ccd_session__list_start_targets",
       "mcp__ccd_session__mark_chapter",
       "mcp__ccd_session__move_to_cloud",
-      "mcp__ccd_session__read_widget_context",
-      "mcp__ccd_session__start_session"
+      "mcp__ccd_session__read_widget_context"
     ]
   },
   "hooks": {
@@ -289,9 +284,6 @@
     },
     {
       "serverName": "Claude_Browser"
-    },
-    {
-      "serverName": "computer-use"
     },
     {
       "serverName": "visualize"
